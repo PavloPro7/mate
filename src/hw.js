@@ -2946,7 +2946,12 @@ const palgramWrap = (str) => {
 };
 
 const sorterByWrap = () => {
-  const carolus = { name: "Carolus Haverbeke", sex: "m", born: 1832, died: 1905,};
+  const carolus = {
+    name: "Carolus Haverbeke",
+    sex: "m",
+    born: 1832,
+    died: 1905,
+  };
   const emma = { name: "Emma de Milliano", sex: "f", born: 1876, died: 1956 };
   const maria = { name: "Maria de Rycke", sex: "f", born: 1683, died: 1724 };
   const carel = { name: "Carel Haverbeke", sex: "m", born: 1796, died: 1837 };
@@ -2954,8 +2959,6 @@ const sorterByWrap = () => {
 
   function createSorterBy(field) {
     return (person1, person2) => {
-
-
       return person1[field] > person2[field] ? 1 : -1;
     };
   }
@@ -2970,7 +2973,6 @@ const sorterByWrap = () => {
 };
 
 const scopeAndLexicalEnvironment = () => {
-
   let a = 1; // Global scope
 
   if (true) {
@@ -2979,24 +2981,18 @@ const scopeAndLexicalEnvironment = () => {
 
     if (true) {
       // #LE_2 = { c: 3 }
-      let c = 3 // Block scope of nested block
+      let c = 3; // Block scope of nested block
 
       console.log(a);
       console.log(b);
       console.log(c);
     }
-
-
   }
 
-      
-
-  console.log(window.Math)
-
-}
+  console.log(window.Math);
+};
 
 const closureWrap = () => {
-
   let x = 1;
   let increment;
   let print;
@@ -3004,13 +3000,13 @@ const closureWrap = () => {
   if (true) {
     let x = 10;
 
-    increment = function() {
+    increment = function () {
       x++;
     };
 
     print = function () {
       console.log(x);
-    }
+    };
   }
 
   if (true) {
@@ -3027,27 +3023,147 @@ const closureWrap = () => {
   increment();
 
   print();
-}
+};
 
 const constructRectangle = () => {
-function constructRectangle(area) {
-  const divisors = [];
+  function constructRectangle(area) {
+    const divisors = [];
 
-  for (let i = 1; i <= area; i++) {
-    if (area % i === 0) {
-      divisors.push(i);
+    for (let i = 1; i <= area; i++) {
+      if (area % i === 0) {
+        divisors.push(i);
+      }
+    }
+
+    const isOdd = divisors.length % 2 !== 0;
+    const mid = Math.floor(divisors.length / 2);
+
+    return isOdd
+      ? [divisors[mid], divisors[mid]]
+      : [divisors[mid], divisors[mid - 1]];
+  }
+};
+
+const conspekt1311 = () => {
+  function greet(name) {
+    return "Hi " + name;
+  }
+
+  const hi = greet("Pavlo");
+
+  let a;
+
+  if (true) {
+    let x = 0;
+    a = function () {
+      x++;
+      console.log(x);
+    };
+  }
+
+  function makeCounter() {
+    return a();
+  }
+
+  makeCounter();
+  makeCounter();
+  makeCounter();
+  makeCounter();
+
+  console.log(greet("Polina"));
+
+  class Counter {
+    #count = 0;
+    next() {
+      this.#count++;
+      return this.#count;
     }
   }
 
-  const isOdd = divisors.length % 2 !== 0;
-  const mid = Math.floor(divisors.length / 2);
+  const c = new Counter();
+  const b = new Counter();
+  c.next();
+  c.next();
+  c.next(); // 3
+  b.next();
+};
 
-  return isOdd
-    ? [divisors[mid], divisors[mid]]
-    : [divisors[mid], divisors[mid - 1]];
+const functionInALoop = () => {
+  const team = [];
+  let firstFreeNumber = 0; // 1 2 3
+
+  while (team.length < 3) {
+    // LE_0 { currentNumber : 0 }
+    // LE_1 { currentNumber : 1 }
+    // LE_2 { currentNumber : 2 }
+
+    let currentNumber = firstFreeNumber;
+
+    const player = function () {
+      console.log(currentNumber);
+    };
+    player();
+    firstFreeNumber++;
+
+    team.push(player);
+  }
+
+  // team[0]();
+  // team[1]();
+  // team[2]();
+};
+
+const functionReturningFunction = () => {
+  function createRecorder(name) {
+    let words = [];
+
+    const recorder = (...args) => {
+      if (args.length === 0) {
+        console.log(name, words.join(" "));
+      } else {
+        words.push(args[0]);
+      }
+    };
+
+    recorder.clear = () => {
+      words = [];
+    };
+
+    return recorder;
+  }
+
+  const myRecorder = createRecorder("Misha");
+  const yourRecorder = createRecorder("Student");
+  const itsRecorder = createRecorder('Mike');
+
+  itsRecorder('Hey');
+  itsRecorder('I\'m');
+  itsRecorder('Mike')
+  itsRecorder()
+
+  myRecorder("Live");
+  myRecorder("long");
+  myRecorder("and");
+  myRecorder.clear();
+  myRecorder("prosper!");
+
+  yourRecorder("Hi,");
+  yourRecorder("I");
+  yourRecorder("am");
+  yourRecorder("a");
+  yourRecorder("student");
+
+  myRecorder();
+  yourRecorder();
+};
+
+const funcWithLotParents = () => {
+  function sum() {
+
+  }
+
+  const f = sum(3);
+  const result = f(5);
 }
 
-
-}
-
-constructRectangle();
+funcWithLotParents();
